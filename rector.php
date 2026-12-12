@@ -12,6 +12,12 @@ use Rector\Php80\Rector\Identical\StrStartsWithRector;
 use Rector\Php80\Rector\NotIdentical\StrContainsRector;
 use Rector\Php84\Rector\Foreach_\ForeachToArrayAnyRector;
 use Rector\Php85\Rector\ArrayDimFetch\ArrayFirstLastRector;
+use Rector\CodeQuality\Rector\BooleanNot\NegatedAndsToPositiveOrsRector;
+use Rector\CodeQuality\Rector\BooleanNot\SimplifyDeMorganBinaryRector;
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
+use Rector\CodeQuality\Rector\Identical\StrlenZeroToIdenticalEmptyStringRector;
+use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
+use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -35,4 +41,10 @@ return RectorConfig::configure()
         RemoveUselessParamTagRector::class,
         RemoveUselessReturnTagRector::class,
         RemoveUselessVarTagRector::class,
+        IfToNullCoalescingAssignRector::class,
+        InlineIfToExplicitIfRector::class,
+        SimplifyIfReturnBoolRector::class,
+        SimplifyDeMorganBinaryRector::class,
+        NegatedAndsToPositiveOrsRector::class,
+        StrlenZeroToIdenticalEmptyStringRector::class,
     ]);
